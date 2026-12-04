@@ -1,7 +1,9 @@
 # Changelog
 
-## Unreleased
+## 0.2.1 — 2026-12-04
 
+- **Fix**: no more `DeviceInfo` deprecation warning on Home Assistant 2026.12 (devices registered
+  through `DeviceInfo.as_dict()`; unpacking it stops working in 2027.12) (#38).
 - **README**: list of the Skolengo ENTs, by region and département, with their sign-in choice (#21).
 
 ## 0.2.0 — 2026-11-21

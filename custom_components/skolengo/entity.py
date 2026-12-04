@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from datetime import datetime
+from typing import Any
 
 from homeassistant.core import CALLBACK_TYPE, callback
 from homeassistant.helpers.device_registry import DeviceEntryType, DeviceInfo
@@ -17,6 +18,16 @@ from .coordinator import SkolengoCoordinator, StudentData
 from .timetable import next_change
 
 MANUFACTURER = "Kosmos (Skolengo)"
+
+
+def device_info_dict(info: DeviceInfo) -> dict[str, Any]:
+    """``info`` as the keyword arguments of the device registry.
+
+    ``DeviceInfo`` is a mapping up to Home Assistant 2026.11 and a dataclass since 2026.12, whose
+    unpacking is deprecated there (it stops working in 2027.12, #38).
+    """
+    as_dict = getattr(info, "as_dict", None)
+    return as_dict() if callable(as_dict) else dict(info)
 
 
 def student_device_info(student: Student) -> DeviceInfo:

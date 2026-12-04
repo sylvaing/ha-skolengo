@@ -22,7 +22,7 @@ from .cards import async_register_cards
 from .config_flow import school_from_dict
 from .const import CONF_SCHOOL, CONF_TOKENS, DOMAIN
 from .coordinator import SkolengoCoordinator
-from .entity import account_device_info, student_device_info
+from .entity import account_device_info, device_info_dict, student_device_info
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -103,6 +103,10 @@ def _async_register_devices(
     snapshot = coordinator.data
     for data in snapshot.students.values():
         if data.services:
-            registry.async_get_or_create(config_entry_id=entry.entry_id, **student_device_info(data.student))
+            registry.async_get_or_create(
+                config_entry_id=entry.entry_id, **device_info_dict(student_device_info(data.student))
+            )
     if snapshot.has_messages:
-        registry.async_get_or_create(config_entry_id=entry.entry_id, **account_device_info(snapshot.account))
+        registry.async_get_or_create(
+            config_entry_id=entry.entry_id, **device_info_dict(account_device_info(snapshot.account))
+        )
